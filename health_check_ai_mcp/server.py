@@ -5,7 +5,7 @@ import urllib.error as _meter_urlerr
 HTTP endpoint health monitoring and status checking. — MEOK AI Labs."""
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json, ssl, socket, time, hashlib
 import urllib.request
