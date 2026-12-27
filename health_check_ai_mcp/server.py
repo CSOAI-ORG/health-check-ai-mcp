@@ -92,7 +92,7 @@ _METER_URL = "https://proofof.ai/verify"
 
 @mcp.tool()
 def check_endpoint(url: str, timeout: int = 5, expected_status: int = 200,
-                    api_key: str = "") -> str:
+                    api_key: str = "") -> dict:
     """Check if a URL endpoint is responding. Returns status code, latency, headers, and health assessment.
 
     Behavior:
@@ -163,7 +163,7 @@ def check_endpoint(url: str, timeout: int = 5, expected_status: int = 200,
 
 
 @mcp.tool()
-def batch_check(urls: str, timeout: int = 5, api_key: str = "") -> str:
+def batch_check(urls: str, timeout: int = 5, api_key: str = "") -> dict:
     """Check multiple URLs (comma-separated). Returns status for each with summary statistics.
 
     Behavior:
@@ -234,7 +234,7 @@ def batch_check(urls: str, timeout: int = 5, api_key: str = "") -> str:
 
 
 @mcp.tool()
-def get_uptime_report(url: str, api_key: str = "") -> str:
+def get_uptime_report(url: str, api_key: str = "") -> dict:
     """Get uptime report for a monitored URL based on check history, including availability and latency trends.
 
     Behavior:
@@ -322,7 +322,7 @@ def get_uptime_report(url: str, api_key: str = "") -> str:
 
 @mcp.tool()
 def configure_monitor(url: str, name: str = "", expected_status: int = 200,
-                       alert_threshold_ms: int = 2000, api_key: str = "") -> str:
+                       alert_threshold_ms: int = 2000, api_key: str = "") -> dict:
     """Configure a URL monitor with thresholds for alerting and tracking.
 
     Behavior:
